@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite CBVVD when using this dataset."
+type: dataset
+title: "CBVVD: Court-scale Basketball Volumetric Video Dataset"
+authors:
+  - family-names: Yatagai
+    given-names: Kota
+    orcid: "https://orcid.org/0009-0000-5334-0242"
+  - family-names: Matsuya
+    given-names: Takeshi
+  - family-names: Nakamura
+    given-names: Osamu
+url: "https://kota-yata.github.io/cbvvd/"
+repository-code: "https://github.com/kota-yata/cbvvd"
