@@ -1,14 +1,17 @@
 # CBVVD: Court-scale Basketball Volumetric Video Dataset
 
-[Project website](https://kota-yata.github.io/cbvvd/) · [Watch the GZ replay](https://kota-yata.github.io/cbvvd/media/cbvvd/gz-follow.mp4) · [Citation](#citation)
+[Project website](https://kota-yata.github.io/cbvvd/) · [Watch the GZ replay](https://kota-yata.github.io/cbvvd/media/cbvvd/gz-follow.mp4?v=24) · [Citation](#citation)
 
 CBVVD captures three basketball plays as **2,880 colored point clouds at 60 fps**. Each sequence follows ten players and the ball on a 28 × 15 m court. Synchronized position files let researchers track the action across the court and evaluate point cloud compression, viewport prediction, and streaming.
 
 | GZ | DG | Long360 |
 | :--- | :--- | :--- |
 | ![GZ players advancing toward the basket](media/cbvvd/gz.jpg) | ![DG players spread around the three-point line](media/cbvvd/dg.jpg) | ![Long360 players moving across midcourt](media/cbvvd/long360.jpg) |
-| 10 s · 600 frames | 10 s · 600 frames | 28 s · 1,680 frames |
+| ![GZ trajectories](media/cbvvd/gz-tracks.svg) | ![DG trajectories](media/cbvvd/dg-tracks.svg) | ![Long360 trajectories](media/cbvvd/long360-tracks.svg) |
+| 10 s · 600 frames · 11.98 GB | 10 s · 600 frames · 12.67 GB | 28 s · 1,680 frames · 37.36 GB |
 | Play crosses midcourt. | Play stays mostly near one basket. | Play reaches both ends of the court. |
+
+Blue lines show the players’ paths and orange lines trace the ball. Gaps indicate missing positions. The 24-camera point clouds average 1,435,539 points per frame and occupy 62.02 GB in uncompressed binary PLY files. Sizes use decimal GB and the total is calculated before rounding.
 
 ## Availability
 
@@ -61,7 +64,7 @@ For example, at **5.00 seconds in GZ**, load `GZ/PointClouds/frame_000300.ply` a
 
 We estimate player poses and track the ball in synchronized multiview recordings from [VRU Basketball](https://huggingface.co/datasets/BestWJH/VRU_Basketball/tree/8592b0ddd27938e2c12dbd592fca2ecca54dec38) by AVS-VRU and BestWJH. We reconstruct 3D motion from simultaneous views, interpolate short gaps, and animate ten avatars in Unreal Engine. The game footage determines the motion. The replay supplies the visible surfaces and colors.
 
-Twelve fixed virtual cameras render aligned color and depth images at 2048 × 1080 pixels. We compare each depth map with a rendering of the empty court and retain pixels more than 5 mm in front of the background. Each retained pixel contributes one 3D point. We combine all twelve views without voxel downsampling, so the same surface can contribute samples from several cameras.
+The 24 fixed virtual cameras render aligned color and depth images at 2048 × 1080 pixels. We compare each depth map with a rendering of the empty court and retain pixels more than 5 mm in front of the background. Each retained pixel contributes one 3D point. We combine all 24 views without voxel downsampling, so the same surface can contribute samples from several cameras.
 
 ## Citation
 

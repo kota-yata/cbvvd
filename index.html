@@ -9,10 +9,10 @@
   <link rel="icon" href="media/cbvvd/sql.webp" type="image/webp">
   <link rel="canonical" href="https://kota-yata.github.io/cbvvd/">
   <meta property="og:title" content="CBVVD: Court-scale Basketball Volumetric Video Dataset">
-  <meta property="og:image" content="https://kota-yata.github.io/cbvvd/media/cbvvd/gz.jpg">
+  <meta property="og:image" content="https://kota-yata.github.io/cbvvd/media/cbvvd/gz.jpg?v=24">
   <meta property="og:url" content="https://kota-yata.github.io/cbvvd/">
   <link rel="preload" href="media/cbvvd/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="site.js?v=2"></script>
 </head>
 <body>
@@ -24,9 +24,9 @@
   </svg>
   <main>
     <header class="hero">
-      <video id="play" poster="media/cbvvd/gz-poster.jpg" autoplay muted loop playsinline preload="auto"
+      <video id="play" poster="media/cbvvd/gz-poster.jpg?v=24" autoplay muted loop playsinline preload="auto"
              aria-label="A moving view of the point cloud follows the ball from the sideline to the basket.">
-        <source src="media/cbvvd/gz-follow.mp4" type="video/mp4">
+        <source src="media/cbvvd/gz-follow.mp4?v=24" type="video/mp4">
       </video>
       <div class="headline">
         <h1><span>CBVVD:</span> Court-scale Basketball<br>Volumetric Video Dataset</h1>
@@ -43,8 +43,8 @@
         <h2>Abstract</h2>
         <div class="prose">
           <p>Live volumetric video is emerging as a medium for immersive sports broadcasts in which viewers choose their own viewpoint. In team sports, players continually adjust their movements in response to the ball and to one another, and viewers may shift their viewports rapidly to follow the action across the playing area. Existing volumetric video datasets capture a single performer or a few people in a small room, making it difficult to evaluate compression, viewport estimation, and transmission under these conditions.</p>
-          <p>We present the Court-scale Basketball Volumetric Video Dataset (CBVVD), comprising three game sequences. We reconstruct the motion of ten players and the ball from multiview footage and replay it in Unreal Engine. We combine foreground points from twelve virtual RGB-D cameras to produce colored point clouds at 60&nbsp;fps.</p>
-          <p>CBVVD contains 2,880 frames spanning 48&nbsp;s, with approximately 700,000 points per frame on average. Synchronized metadata gives player and ball positions in court coordinates and flags missing positions. In the two sequences evaluated, the median distance between projections of directly triangulated joints and automatic detections in held-out views was below two pixels.</p>
+          <p>We present the Court-scale Basketball Volumetric Video Dataset (CBVVD), comprising three game sequences. We reconstruct the motion of ten players and the ball from multiview footage and replay it in Unreal Engine. We combine foreground points from 24 virtual RGB-D cameras to produce colored point clouds at 60&nbsp;fps.</p>
+          <p>CBVVD contains 2,880 frames spanning 48&nbsp;s, with an average of 1,435,539 points per frame. Synchronized metadata gives player and ball positions in court coordinates for every frame. We analyze pose estimation errors and quantify how often players are missing from the replay.</p>
           <p>CBVVD is available at <a href="https://kota-yata.github.io/cbvvd/">https://kota-yata.github.io/cbvvd/</a>.</p>
         </div>
       </section>
@@ -56,19 +56,19 @@
           <ul>
             <li><span><svg aria-hidden="true"><use href="#folder"/></svg>GZ/</span>
               <ul>
-                <li><svg aria-hidden="true"><use href="#folder"/></svg>PointClouds/<i></i>6.23 GB</li>
+                <li><svg aria-hidden="true"><use href="#folder"/></svg>PointClouds/<i></i>11.98 GB</li>
                 <li><svg aria-hidden="true"><use href="#folder"/></svg>Metadata/<i></i>421 KB</li>
               </ul>
             </li>
             <li><span><svg aria-hidden="true"><use href="#folder"/></svg>DG/</span>
               <ul>
-                <li><svg aria-hidden="true"><use href="#folder"/></svg>PointClouds/<i></i>6.12 GB</li>
+                <li><svg aria-hidden="true"><use href="#folder"/></svg>PointClouds/<i></i>12.67 GB</li>
                 <li><svg aria-hidden="true"><use href="#folder"/></svg>Metadata/<i></i>399 KB</li>
               </ul>
             </li>
             <li><span><svg aria-hidden="true"><use href="#folder"/></svg>Long360/</span>
               <ul>
-                <li><svg aria-hidden="true"><use href="#folder"/></svg>PointClouds/<i></i>17.89 GB</li>
+                <li><svg aria-hidden="true"><use href="#folder"/></svg>PointClouds/<i></i>37.36 GB</li>
                 <li><svg aria-hidden="true"><use href="#folder"/></svg>Metadata/<i></i>1.17 MB</li>
               </ul>
             </li>
@@ -78,26 +78,35 @@
             <li><svg aria-hidden="true"><use href="#file"/></svg>README.md</li>
             <li><svg aria-hidden="true"><use href="#file"/></svg>LICENSE</li>
           </ul>
-          <figcaption>Each PointClouds folder contains one PLY file per frame. Metadata contains player_positions.csv and ball_positions.csv.</figcaption>
+          <figcaption>Each PointClouds folder contains one PLY file per frame. The uncompressed PLY files total 62.02 GB across all three sequences, calculated before rounding. Metadata contains player_positions.csv and ball_positions.csv.</figcaption>
         </figure>
       </section>
 
       <section id="sequences">
-        <h2>Sequences</h2>
+        <div class="sequence-heading">
+          <h2>Sequences</h2>
+          <div class="legend" aria-label="Trajectory colors">
+            <span>Players</span><span>Ball</span>
+          </div>
+        </div>
         <div class="gallery">
           <figure>
-            <img src="media/cbvvd/gz.jpg" alt="A ball handler faces a defender near the sideline as teammates advance toward the basket." width="1600" height="1000" decoding="async">
-            <figcaption><strong>GZ</strong><span>10 s &nbsp;·&nbsp; 600 frames</span></figcaption>
+            <figcaption><strong>GZ</strong><span>10 s &nbsp;·&nbsp; 600 frames &nbsp;·&nbsp; 11.98 GB</span></figcaption>
+            <img src="media/cbvvd/gz.jpg?v=24" alt="A ball handler faces a defender near the sideline as teammates advance toward the basket." width="1600" height="1000" decoding="async">
+            <img class="tracks" src="media/cbvvd/gz-tracks.svg" alt="GZ trajectories from above. Play extends beyond midcourt toward the left basket." width="1622" height="890" decoding="async">
           </figure>
           <figure>
-            <img src="media/cbvvd/dg.jpg" alt="Players spread around the three-point line in a half-court set." width="1600" height="1000" decoding="async">
-            <figcaption><strong>DG</strong><span>10 s &nbsp;·&nbsp; 600 frames</span></figcaption>
+            <figcaption><strong>DG</strong><span>10 s &nbsp;·&nbsp; 600 frames &nbsp;·&nbsp; 12.67 GB</span></figcaption>
+            <img src="media/cbvvd/dg.jpg?v=24" alt="Players spread around the three-point line in a half-court set." width="1600" height="1000" decoding="async">
+            <img class="tracks" src="media/cbvvd/dg-tracks.svg" alt="DG trajectories from above. The players stay near the left basket." width="1622" height="890" decoding="async">
           </figure>
           <figure>
-            <img src="media/cbvvd/long360.jpg" alt="Players move across midcourt toward the basket on the right." width="1600" height="1000" decoding="async">
-            <figcaption><strong>Long360</strong><span>28 s &nbsp;·&nbsp; 1,680 frames</span></figcaption>
+            <figcaption><strong>Long360</strong><span>28 s &nbsp;·&nbsp; 1,680 frames &nbsp;·&nbsp; 37.36 GB</span></figcaption>
+            <img src="media/cbvvd/long360.jpg?v=24" alt="Players move across midcourt toward the basket on the right." width="1600" height="1000" decoding="async">
+            <img class="tracks" src="media/cbvvd/long360-tracks.svg" alt="Long360 trajectories from above. The players and ball travel between both baskets." width="1622" height="890" decoding="async">
           </figure>
         </div>
+        <p class="track-note">The maps trace player and ball positions at 60 fps over each sequence. Gaps show where positions are missing.</p>
       </section>
 
       <section id="citation" class="split">
